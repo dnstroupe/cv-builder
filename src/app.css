@@ -1,0 +1,253 @@
+/* Load Inter (CV body default + editor UI) and Plus Jakarta Sans (editor
+   headings) up front; the other CV fonts load dynamically. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Editor chrome tokens. Quiet graphite neutrals so the CV carries the colour;
+   indigo marks selection and focus. Dark mode swaps the neutrals only.
+--------------------------------------------------------------------------- */
+:root {
+  --desk: #edeeea;
+  --panel: #ffffff;
+  --soft: #f4f5f2;
+  --ink: #15171a;
+  --muted: #5b6068;
+  --line: #dddfd9;
+  --line-strong: #b9bdb5;
+  --brand-text: #3730a3;
+  --brand-tint: #eef0ff;
+  --warn: #b45309;
+  --good: #0b6b48;
+}
+
+html.dark {
+  --desk: #0f1113;
+  --panel: #1a1d21;
+  --soft: #24282e;
+  --ink: #edeeea;
+  --muted: #a3a8b0;
+  --line: #343840;
+  --line-strong: #565c66;
+  --brand-text: #c7d2fe;
+  --brand-tint: #2a2c55;
+  --warn: #fbbf24;
+  --good: #6ee7b7;
+}
+
+@layer base {
+  body {
+    @apply bg-desk text-ink font-inter transition-colors duration-300;
+  }
+
+  /* Inline-editable fields: a subtle, discoverable affordance. */
+  .editable {
+    @apply cursor-text rounded-sm px-1 -mx-1 transition-colors duration-150;
+  }
+
+  .editable:hover {
+    background-color: rgba(67, 56, 202, 0.06);
+    box-shadow: inset 0 0 0 1px rgba(67, 56, 202, 0.3);
+  }
+
+  .editable:focus {
+    @apply outline-none;
+    background-color: rgba(67, 56, 202, 0.06);
+    box-shadow: inset 0 0 0 1.5px #4338ca;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-3.5 h-11 rounded-[10px]
+           text-sm font-medium transition-colors duration-150 select-none
+           disabled:opacity-40 disabled:pointer-events-none;
+    border: 1px solid transparent;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid #4338ca;
+    outline-offset: 2px;
+  }
+
+  /* Primary: solid ink. */
+  .btn-primary,
+  .export-btn {
+    @apply bg-ink text-paper font-semibold hover:opacity-90;
+  }
+
+  /* Bordered button on a panel or the desk. */
+  .btn-quiet {
+    @apply bg-paper text-ink border-line hover:bg-sand;
+  }
+
+  /* No chrome until hovered (icon buttons in bars). */
+  .btn-ghost {
+    @apply bg-transparent text-ink hover:bg-sand;
+  }
+
+  /* "+ Add" buttons inside the CV paper. They never print and always sit on
+     the light paper, so they ignore editor dark mode. */
+  .btn-outline,
+  .add-btn-3d {
+    @apply bg-transparent rounded-lg h-auto min-h-[34px] font-medium;
+    color: #5b6068;
+    border: 1px dashed #b9bdb5;
+  }
+
+  .btn-outline:hover,
+  .add-btn-3d:hover {
+    color: #3730a3;
+    background: #eef0ff;
+    border-color: #4338ca;
+  }
+
+  /* Remove (small round destructive control on the paper). */
+  .remove-btn {
+    @apply inline-flex items-center justify-center rounded-full leading-none
+           text-white transition-all duration-150;
+    background: #15171a;
+  }
+
+  .remove-btn:hover {
+    background: #b42318;
+  }
+
+  /* Editor panel surface. */
+  .editor-card {
+    @apply bg-paper border-line transition-colors duration-300;
+  }
+
+  /* Field label in the editor panels. */
+  .panel-label {
+    @apply text-xs font-semibold text-muted;
+  }
+
+  .panel-title {
+    @apply font-display text-[15px] font-bold;
+  }
+
+  /* One labelled group in a panel. */
+  .panel-row {
+    @apply flex flex-col gap-2;
+  }
+
+  /* Small square icon button. */
+  .icon-btn {
+    @apply w-9 h-9 shrink-0 flex items-center justify-center rounded-lg text-ink
+           hover:bg-sand disabled:opacity-25 disabled:pointer-events-none;
+  }
+
+  /* Text field in the editor chrome. */
+  .field {
+    @apply h-11 w-full rounded-[10px] border border-line-strong bg-paper px-3 text-sm text-ink;
+  }
+
+  /* Brief highlight when a check points at part of the CV. */
+  .cv-flash {
+    outline: 2px solid #4338ca;
+    outline-offset: 6px;
+    border-radius: 2px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   CV paper: options from the Layout/Text tabs arrive as CSS variables on #cv
+   (see styleVars in styleStore.js). Text sizes are rescaled to em so the
+   "Text size" option scales every template uniformly.
+--------------------------------------------------------------------------- */
+#cv {
+  font-size: var(--cv-fs, 16px);
+  line-height: var(--cv-lh, 1.5);
+}
+#cv .text-xs { font-size: 0.75em; line-height: var(--cv-lh, 1.5); }
+#cv .text-sm { font-size: 0.875em; line-height: var(--cv-lh, 1.5); }
+#cv .text-base { font-size: 1em; line-height: var(--cv-lh, 1.5); }
+#cv .text-lg { font-size: 1.125em; line-height: 1.4; }
+#cv .text-xl { font-size: 1.25em; line-height: 1.35; }
+#cv .text-2xl { font-size: 1.5em; line-height: 1.3; }
+#cv .text-3xl { font-size: 1.875em; line-height: 1.2; }
+#cv .text-4xl { font-size: 2.25em; line-height: 1.15; }
+#cv .leading-relaxed { line-height: calc(var(--cv-lh, 1.5) + 0.125); }
+#cv h1,
+#cv .cv-heading { font-family: var(--cv-head-font, inherit); }
+#cv .cv-col > * + * { margin-top: var(--cv-gap, 22px); }
+#cv .cv-entry + .cv-entry { margin-top: var(--cv-entry-gap, 16px); }
+#cv .cv-entry { margin-bottom: 0; }
+
+/* Print-like layout while the page-fit meter measures (see utils/fit.js). */
+#cv.cv-measuring { min-height: 0 !important; }
+#cv.cv-measuring .no-print { display: none !important; }
+
+/* ---------------------------------------------------------------------------
+   Print — produce a clean A4 PDF via the browser's "Save as PDF".
+   Hides all editor chrome and prints only the #cv "paper". Template-agnostic.
+--------------------------------------------------------------------------- */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  /* Hide everything, then reveal only the CV paper and its contents. */
+  body * {
+    visibility: hidden;
+  }
+
+  #cv,
+  #cv * {
+    visibility: visible;
+  }
+
+  #cv {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--cv-w, 210mm);
+    min-height: var(--cv-h, 297mm);
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+
+  /* Long CVs flow onto extra pages: keep the page background plain white
+     rather than the editor's grey, and don't split an entry across pages. */
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  #cv .cv-entry {
+    break-inside: avoid;
+  }
+
+  /* The screen-only zoom wrapper must not scale the printed page. */
+  .cv-zoom {
+    zoom: 1 !important;
+  }
+
+  .cv-flash {
+    outline: none !important;
+  }
+
+  /* Interactive-only affordances never print. */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Editing affordances are noise on paper. */
+  .editable:hover,
+  .editable:focus {
+    background: none !important;
+    box-shadow: none !important;
+  }
+
+  /* Force background colors/gradients to render in print. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers static-assets deployment. `npm run build` writes the
+  // prerendered site to ./build; Cloudflare serves it with no Worker code.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "cv-generator",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./build"
+  }
+}

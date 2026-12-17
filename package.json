@@ -1,0 +1,37 @@
+{
+  "name": "cv-builder",
+  "version": "0.0.1",
+  "description": "Free, open source CV / resume builder that runs in your browser and exports a clean PDF.",
+  "license": "MIT",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/s1mpLyy/cv-builder.git"
+  },
+  "homepage": "https://s1mplyy.github.io/cv-builder/",
+  "bugs": {
+    "url": "https://github.com/s1mpLyy/cv-builder/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-static": "^2.0.3",
+    "@sveltejs/adapter-vercel": "^2.4.3",
+    "@sveltejs/kit": "^1.20.0",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.24",
+    "svelte": "^4.0.0",
+    "svelte-preprocess": "^5.0.4",
+    "tailwindcss": "^3.3.2",
+    "vite": "^4.3.0",
+    "wrangler": "^4.172.1"
+  },
+  "type": "module"
+}

@@ -1,0 +1,15 @@
+<script>
+  import EntryTools from './EntryTools.svelte';
+  import { plaintextPaste } from '$lib/actions/plaintextPaste.js';
+  export let entry;
+
+</script>
+
+<div class="cv-entry relative">
+  <EntryTools list="workEntries" id={entry.id} label="role" />
+  <div class="flex justify-between items-start gap-2">
+    <h4 class="editable font-semibold flex-1" contenteditable="true" use:plaintextPaste bind:innerHTML={entry.title}></h4>
+  </div>
+  <p class="editable italic text-sm opacity-70 mb-1.5" contenteditable="true" use:plaintextPaste bind:innerHTML={entry.date}></p>
+  <p class="editable text-sm leading-relaxed" contenteditable="true" use:plaintextPaste bind:innerHTML={entry.description}></p>
+</div>
