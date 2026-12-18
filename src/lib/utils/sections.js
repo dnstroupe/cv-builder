@@ -1,6 +1,19 @@
 import { BUILTIN_SECTIONS } from '$lib/stores/cvStore';
 
-const strip = (s) => String(s ?? '').replace(/<[^>]*>/g, '');
+// Stored HTML to the plain text shown in the outline. The label is rendered as
+// text (Svelte escapes it), so this only has to read well: drop tags, then
+// turn the entities the editor stores back into characters.
+const ENTITIES = { nbsp: ' ', lt: '<', gt: '>', quot: '"', '#39': "'", amp: '&' };
+function strip(html) {
+  let text = '';
+  let inTag = false;
+  for (const ch of String(html ?? '')) {
+    if (ch === '<') inTag = true;
+    else if (ch === '>' && inTag) inTag = false;
+    else if (!inTag) text += ch;
+  }
+  return text.replace(/&(nbsp|lt|gt|quot|#39|amp);/g, (_, e) => ENTITIES[e]);
+}
 
 export function sectionLabel(cv, id) {
   if (id.startsWith('custom-')) {
