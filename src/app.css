@@ -182,6 +182,18 @@ html.dark {
 #cv.cv-measuring { min-height: 0 !important; }
 #cv.cv-measuring .no-print { display: none !important; }
 
+/* Quiet the editor and its on-paper controls without changing the document. */
+@media screen and (prefers-reduced-motion: reduce) {
+  body,
+  body *:not(#cv, #cv *),
+  #cv .no-print,
+  #cv .no-print * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* ---------------------------------------------------------------------------
    Print — produce a clean A4 PDF via the browser's "Save as PDF".
    Hides all editor chrome and prints only the #cv "paper". Template-agnostic.
