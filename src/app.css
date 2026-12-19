@@ -182,12 +182,11 @@ html.dark {
 #cv.cv-measuring { min-height: 0 !important; }
 #cv.cv-measuring .no-print { display: none !important; }
 
-/* Quiet the editor and its on-paper controls without changing the document. */
+/* Keep reduced motion screen-only so printed CVs are unaffected. */
 @media screen and (prefers-reduced-motion: reduce) {
-  body,
-  body *:not(#cv, #cv *),
-  #cv .no-print,
-  #cv .no-print * {
+  *,
+  *::before,
+  *::after {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
